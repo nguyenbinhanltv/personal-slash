@@ -1,0 +1,38 @@
+{
+  "name": "persona-slash",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Persona-Slash: Đấu Trường Ký Ức — 3D anime action RPG vertical slice",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "env:check": "node scripts/check-env.mjs",
+    "assets:build": "node scripts/build-assets.mjs",
+    "assets:check": "node scripts/check-assets.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "preview": "vite preview",
+    "verify:visual": "node scripts/verify-visual.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright": "1.63.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.blender-venv/
+__pycache__/
+*.blend1
+*.local
+.DS_Store
+test-results/
