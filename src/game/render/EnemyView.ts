@@ -62,7 +62,7 @@ export class EnemyView extends CharacterView {
       speed: ai.state === 'APPROACH' ? e.speed : 0, maxSpeed: e.archetype.speed * 1.35, yaw, vx: clamp(vx, -14, 14), vz: clamp(vz, -14, 14),
     });
 
-    instance.uFlash.value = e.sinceHit < 0.09 ? 0.75 * (1 - e.sinceHit / 0.09) : 0;
+    instance.uFlash.value = e.sinceHit < 0.09 ? 0.5 * (1 - e.sinceHit / 0.09) : 0;
     const spawn = clamp(1 - e.age / 0.75, 0, 1);
     instance.uDissolve.value = e.alive ? spawn : clamp((e.deadTime - 0.15) / 1.2, 0, 1);
     this.body.castShadow = instance.uDissolve.value < 0.5;

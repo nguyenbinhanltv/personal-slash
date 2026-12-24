@@ -44,6 +44,8 @@ export class DisposalRegistry {
 
   scope(label: string): DisposalRegistry {
     const child = new DisposalRegistry(label, this);
+    child.closed = this.closed;
+    if (this.closed) return child;
     this.scopes.add(child);
     return child;
   }

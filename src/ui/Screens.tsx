@@ -16,12 +16,13 @@ const CONTROLS: [keys: string[], action: string][] = [
 ];
 
 function exportTelemetry(game: Game): void {
-  const url = URL.createObjectURL(new Blob([game.world.telemetry.toMarkdown('browser session')], { type: 'text/markdown' }));
+  const source = game.autopilot ? 'browser session, scripted player (autopilot)' : 'browser session';
+  const url = URL.createObjectURL(new Blob([game.world.telemetry.toMarkdown(source)], { type: 'text/markdown' }));
   const a = document.createElement('a');
   a.href = url;
   a.download = 'combat-telemetry.md';
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 10_000); // some browsers read the blob after click() returns
 }
 
 function Controls() {

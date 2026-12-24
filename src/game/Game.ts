@@ -59,6 +59,7 @@ export class Game {
   private last = 0;
   private hudClock = 0;
   private disposed = false;
+  private compiling = false;
   private screen: Screen = 'loading';
   private keyCounter = 0;
   private bannerLeft = 0;
@@ -155,8 +156,10 @@ export class Game {
     this.palette.setMask(0, 0, 0, true);
     this.rig.mode = 'orbit';
     this.frame(1 / 60, false);
+    this.compiling = true;
     await renderer.compileAsync(scene, this.rig.camera);
-    if (this.disposed) return;
+    this.compiling = false;
+    if (this.disposed) return this.teardown();
     this.removeDebugApi = installDebugApi(this);
     this.setScreen('title');
     this.last = performance.now();
@@ -168,6 +171,11 @@ export class Game {
     this.disposed = true;
     cancelAnimationFrame(this.raf);
     this.abort.abort();
+    // three polls program state while compiling; freeing materials under it would throw.
+    if (!this.compiling) this.teardown();
+  }
+
+  private teardown(): void {
     this.removeDebugApi?.();
     this.input?.dispose();
     this.numbers?.dispose();
@@ -184,6 +192,7 @@ export class Game {
   }
 
   fail(err: unknown): void {
+    if (this.disposed) return;
     cancelAnimationFrame(this.raf);
     this.hud.set({ screen: 'error', error: err instanceof Error ? err.message : String(err) });
   }
