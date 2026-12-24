@@ -25,7 +25,7 @@ export class FixedLoop {
     this.accumulator = 0;
   }
 
-  /** Advance by real seconds. Returns the simulated seconds that elapsed. */
+  /** Advance by real seconds. Returns game-time seconds (after hit-stop and slow-mo) for the view layer. */
   advance(realDt: number): number {
     const stopped = Math.min(this.hitStop, realDt);
     this.hitStop -= stopped;
@@ -37,14 +37,12 @@ export class FixedLoop {
       dt *= 1 + (this.slowScale - 1) * k;
     }
     this.accumulator += dt;
-    let ran = 0;
     // A freeze raised by this frame's hit takes effect immediately, holding the remainder.
     while (this.accumulator >= this.step && this.hitStop <= 0) {
       this.accumulator -= this.step;
       this.tick(this.step);
-      ran += this.step;
     }
-    return ran;
+    return dt;
   }
 
   /** Interpolation factor between the previous and current fixed state. */

@@ -57,6 +57,11 @@ export class BossAI {
     return this.duration > 0 ? Math.min(1, this.time / this.duration) : 1;
   }
 
+  /** Length of the current timed state in seconds. */
+  get stateDuration(): number {
+    return this.duration;
+  }
+
   get remaining(): number {
     return Math.max(0, this.duration - this.time);
   }

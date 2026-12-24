@@ -170,7 +170,8 @@ def build_protagonist(mats):
             ),
             2, 18, 0.008, "boot", mat_rim="trim", away=(0, 1.2, 0),
         )
-    # high collar
+    # shirt collar, then the high coat collar around it
+    t.loft([(1.418, 0.060, 0.058, 0, -0.008), (1.445, 0.054, 0.054, 0, -0.006), (1.482, 0.050, 0.050, 0, -0.003)], "shirt", seg=20)
     def collar(u, v):
         a = math.radians(38 + 284 * u)
         back = 0.5 - 0.5 * math.cos(2 * math.pi * u)
@@ -235,12 +236,12 @@ def build_protagonist(mats):
                 [
                     (x0 * 0.72, ring_y + 0.012, z0 * 0.72),
                     (x0 + dx * L * 0.30, ring_y - droop * 0.25 + 0.012, z0 + dz * L * 0.30),
-                    (x0 + dx * L * 0.52, ring_y - droop * 1.05, z0 + dz * L * 0.52),
-                    (x0 + dx * L * 0.58, ring_y - droop * 1.9, z0 + dz * L * 0.66),
+                    (x0 + dx * L * 0.50, ring_y - droop * 1.15, z0 + dz * L * 0.52),
+                    (x0 + dx * L * 0.86, ring_y - droop * 1.95, z0 + dz * L * 0.92),
                 ],
-                [rad * 0.9, rad, rad * 0.62, 0.0012],
+                [rad * 0.9, rad * 1.05, rad * 0.55, 0.0008],
                 "hair" if (i + count) % 3 else "hair_dark",
-                seg=6, sub=4, flat=0.42, up=(dx, 0.2, dz),
+                seg=6, sub=5, flat=0.36, up=(dx, 0.2, dz),
             )
     # bangs sweep across the brow; side locks frame the jaw
     for x0, x1, y1, r in ((-0.060, -0.078, 1.598, 0.017), (-0.040, -0.058, 1.612, 0.018), (-0.018, -0.030, 1.622, 0.018), (0.006, 0.004, 1.606, 0.019), (0.030, 0.044, 1.616, 0.018), (0.050, 0.068, 1.606, 0.017), (0.066, 0.086, 1.588, 0.015)):
@@ -248,8 +249,9 @@ def build_protagonist(mats):
         ze = 0.112 * math.sqrt(max(0.05, 1 - (x1 / 0.100) ** 2))
         h.tube([(x0 * 0.55, 1.738, zt * 0.45), (x0, 1.712, zt * 0.93), (0.5 * (x0 + x1) + 0.004, 1.668, ze * 1.05), (x1, y1, ze)], [r * 0.7, r, r * 0.80, 0.001], "hair", seg=6, sub=4, flat=0.40, up=(x0 * 4, 0.1, 1))
     for s in (-1, 1):
-        h.tube([(s * 0.078, 1.700, 0.036), (s * 0.097, 1.640, 0.050), (s * 0.095, 1.560, 0.050), (s * 0.080, 1.478, 0.058)], [0.016, 0.021, 0.015, 0.001], "hair", seg=6, sub=5, flat=0.45, up=(s, 0, 0.4), tip_mat="hair_tip", tip_from=0.72)
-    h.tube([(0, 1.745, 0.0), (0.012, 1.792, 0.020), (0.040, 1.802, 0.052), (0.062, 1.776, 0.075)], [0.006, 0.010, 0.007, 0.0008], "hair", seg=5, sub=4, flat=0.5)
+        h.tube([(s * 0.078, 1.700, 0.036), (s * 0.097, 1.640, 0.050), (s * 0.095, 1.560, 0.050), (s * 0.080, 1.478, 0.058)], [0.015, 0.020, 0.011, 0.0008], "hair", seg=6, sub=5, flat=0.38, up=(s, 0, 0.4), tip_mat="hair_tip", tip_from=0.72)
+    for x1, y1, z1, r in ((0.052, 1.806, -0.020, 0.011), (-0.034, 1.798, -0.040, 0.012), (0.014, 1.796, 0.030, 0.009)):
+        h.tube([(x1 * 0.1, 1.738, -0.005), (x1 * 0.45, 1.776, z1 * 0.6), (x1, y1, z1 * 1.7)], [r * 0.9, r, 0.0006], "hair", seg=5, sub=5, flat=0.4, up=(1, 0, 0.3))
     g.node("head", "neck", (0, 1.505, 0.0), h)
     g.node("socket_mask", "head", (0, 1.612, 0.100), socket=True)
     # tail of hair + mask ribbons (secondary motion chains)
@@ -352,6 +354,11 @@ def eye_slit(p, fn_z, mat, x0, x1, y, tilt, thick, z=0.0):
         p.sheet(f, 8, 2, 0.004, mat, away=(0, 0, -1))
 
 
+def eye_socket(p, x0, x1, y, tilt, thick):
+    """Dark recess behind a glowing slit so the eyes read on pale masks too."""
+    eye_slit(p, face_z, "eye_dark", x0 - 0.006, x1 + 0.007, y - 0.001, tilt * 1.15, thick * 2.1, z=-0.0022)
+
+
 def face_z(x, r=(0.095, 0.113)):
     return -0.100 + r[1] * math.sqrt(max(0.04, 1 - (x / r[0]) ** 2)) + 0.004
 
@@ -365,7 +372,8 @@ def build_masks_and_weapons(mats):
     p.shard((0, -0.034, 0.040), 0.082, 0.014, "parchment_shade", axis=(0, -0.62, 1), seg=4, belt=0.12, flat=0.7)
     p.shard((0, -0.050, 0.064), 0.036, 0.0066, "jade", axis=(0, -0.72, 1), seg=4, belt=0.12, flat=0.8)
     p.shard((0, 0.052, 0.018), 0.046, 0.011, "seal_red", axis=(0, 1, -0.25), seg=6, belt=0.45, flat=0.55)
-    eye_slit(p, face_z, "jade_glow", 0.018, 0.058, 0.010, 0.012, 0.013)
+    eye_socket(p, 0.018, 0.058, 0.010, 0.012, 0.012)
+    eye_slit(p, face_z, "jade_glow", 0.018, 0.058, 0.010, 0.012, 0.012)
     for s in (-1, 1):
         p.tube([(s * 0.012, 0.030, face_z(0.012) + 0.003), (s * 0.040, 0.038, face_z(0.040) + 0.003), (s * 0.072, 0.052, face_z(0.072) + 0.002)], [0.0012, 0.0030, 0.0006], "jade", seg=5)
         for k, (ang, ln, mt) in enumerate(((68, 0.150, "parchment"), (48, 0.128, "jade"), (28, 0.100, "parchment"), (8, 0.074, "jade"))):
@@ -395,6 +403,7 @@ def build_masks_and_weapons(mats):
     g = Rig("mask_crimson", mats)
     p = Part()
     mask_shell(p, "obsidian", -0.092, 0.058, 84, lower=lambda c: 0.052 * abs(c) ** 1.6, upper=lambda c: 0.010 * abs(c) ** 2, rim="crimson", snout=0.016, nv=20)
+    eye_socket(p, 0.016, 0.060, 0.000, 0.022, 0.012)
     eye_slit(p, face_z, "crimson_glow", 0.016, 0.060, 0.000, 0.022, 0.012)
     for s in (-1, 1):
         p.tube([(s * 0.008, 0.012, face_z(0.008) + 0.012), (s * 0.034, 0.026, face_z(0.034) + 0.010), (s * 0.074, 0.050, face_z(0.074) + 0.004)], [0.005, 0.008, 0.002], "crimson", seg=6, flat=0.7)

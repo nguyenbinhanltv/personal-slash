@@ -6,22 +6,22 @@
   "assets": {
     "protagonist": {
       "file": "protagonist.glb",
-      "bytes": 656552,
-      "sha256": "10dfb82c88a4ed653f3d13daabf342906b3dbca0cb9760ba2d87f12f8e55031f",
-      "triangles": 28178,
+      "bytes": 691184,
+      "sha256": "f30a7cc59db08d52681c64ac0de5e34db9360762620cfe3dd20b0a629a70a0a4",
+      "triangles": 30014,
       "roots": {
         "prot": {
           "meshes": 20,
-          "triangles": 28178,
+          "triangles": 30014,
           "bounds": {
             "min": [
               -0.258,
               0,
-              -0.2408
+              -0.2461
             ],
             "max": [
               0.258,
-              1.8092,
+              1.8064,
               0.1705
             ]
           },
@@ -52,13 +52,13 @@
     },
     "masks_and_weapons": {
       "file": "masks_and_weapons.glb",
-      "bytes": 396964,
-      "sha256": "26717943d3a624fc7b910ca017edce673481ae3b96f094dea3f96803339ea91c",
-      "triangles": 12276,
+      "bytes": 417064,
+      "sha256": "be13fd77df2b8a9412c49aa51d30dfe49a51be90195576fcf81f6430fa6bf67f",
+      "triangles": 12692,
       "roots": {
         "mask_jade": {
           "meshes": 1,
-          "triangles": 2264,
+          "triangles": 2472,
           "bounds": {
             "min": [
               -0.1484,
@@ -92,7 +92,7 @@
         },
         "mask_crimson": {
           "meshes": 1,
-          "triangles": 3436,
+          "triangles": 3644,
           "bounds": {
             "min": [
               -0.0975,
