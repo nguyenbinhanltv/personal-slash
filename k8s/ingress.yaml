@@ -8,9 +8,9 @@ metadata:
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
 spec:
   ingressClassName: nginx
-  tls: [{ hosts: [persona-slash.alandev.io.vn], secretName: personal-slash-tls }]
+  tls: [{ hosts: [personal-slash.alandev.io.vn], secretName: personal-slash-tls }]
   rules:
-    - host: persona-slash.alandev.io.vn
+    - host: personal-slash.alandev.io.vn
       http:
         paths:
           - path: /

@@ -46,7 +46,7 @@ The exported GLBs are committed, so Blender is only needed to change the models.
 
 ## Deploy
 
-The game runs as one pod on k3s, in the namespace `indie-game-libraries`, at `persona-slash.alandev.io.vn`.
+The game runs as one pod on k3s, in the namespace `indie-game-libraries`, at `personal-slash.alandev.io.vn`.
 
 A push to `main` runs [`release.yml`](.github/workflows/release.yml). It checks the code, publishes `ghcr.io/nguyenbinhanltv/personal-slash:<commit>`, and writes the manifest rendered from `k8s/` to the branch `deploy`, which Argo CD follows. To go back, revert the last commit on `deploy`.
 
