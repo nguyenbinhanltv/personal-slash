@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: personal-slash
+  labels: { app: personal-slash }
+spec:
+  selector: { app: personal-slash }
+  ports: [{ name: http, port: 80, targetPort: http }]

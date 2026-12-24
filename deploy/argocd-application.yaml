@@ -1,0 +1,19 @@
+# Register once: kubectl apply -f deploy/argocd-application.yaml
+# CI writes the rendered manifest to the branch `deploy`; Argo CD keeps the cluster equal to it.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: personal-slash
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/nguyenbinhanltv/personal-slash.git
+    targetRevision: deploy
+    path: .
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: indie-game-libraries
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true]

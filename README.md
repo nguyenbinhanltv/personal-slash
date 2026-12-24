@@ -44,6 +44,17 @@ The exported GLBs are committed, so Blender is only needed to change the models.
 - **Dissonance** builds when you stay in one mask too long. At 100 the mask fractures and your damage drops until you shift.
 - **Parry windows** differ by mask: Jade 0.26 s, Katana 0.16 s, Crimson 0.20 s. Tighter windows pay more Resonance.
 
+## Deploy
+
+The game runs as one pod on k3s, in the namespace `indie-game-libraries`, at `persona-slash.alandev.io.vn`.
+
+A push to `main` runs [`release.yml`](.github/workflows/release.yml). It checks the code, publishes `ghcr.io/nguyenbinhanltv/personal-slash:<commit>`, and writes the manifest rendered from `k8s/` to the branch `deploy`, which Argo CD follows. To go back, revert the last commit on `deploy`.
+
+```bash
+kubectl apply -f deploy/argocd-application.yaml     # register the app with Argo CD, once
+bash scripts/check-http.sh http://localhost:8080    # check a running server: page, scripts, models
+```
+
 ## Layout
 
 | Path | Contents |
@@ -54,6 +65,7 @@ The exported GLBs are committed, so Blender is only needed to change the models.
 | `src/game/Game.ts` | Owns the renderer and RAF loop, and connects simulation to view |
 | `src/ui/` | HUD and menus, fed by a snapshot store at about 15 Hz |
 | `docs/` | Reference screenshots and a sample telemetry export |
+| `k8s/`, `deploy/` | Kubernetes manifests, the Argo CD application, the nginx configuration |
 
 ## Debug API
 
