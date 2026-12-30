@@ -81,3 +81,7 @@ P.toggleCamera();      // follow / orbit
 P.autopilot(true);     // scripted player
 P.freeze(true); P.advance(0.5); P.render(); // step by hand
 ```
+
+## Licence
+
+The source code is under the [Apache License 2.0](LICENSE). The models, pictures, sounds and texts of the game are not: all rights reserved. [NOTICE](NOTICE) has the terms of both.
